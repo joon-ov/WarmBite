@@ -1,7 +1,7 @@
-/** Site-wide placeholder branding and feature flags. */
+/** Site-wide branding and feature flags. */
 export const site = {
-  brand: "[P: Brand name]",
-  supportEmail: "[P: support@example.com]",
+  brand: "Warm Bite",
+  supportEmail: "support@warmbite.example.com",
   testMode: true,
   // O-01: approved optional quantity selector.
   quantityEnabled: true,

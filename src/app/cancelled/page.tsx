@@ -24,7 +24,7 @@ export default async function CancelledPage(props: PageProps<"/cancelled">) {
         Your Stripe checkout was cancelled or not completed. No order has been marked as paid.
       </p>
       <dl className="status-meta">
-        <div><dt>Reference</dt><dd>{order?.reference_number ?? ref ?? "[P: reference]"}</dd></div>
+        <div><dt>Reference</dt><dd>{order?.reference_number ?? (ref || "Not provided")}</dd></div>
         <div><dt>Status</dt><dd><span className={`badge ${order?.status ?? "pending"}`}>{order?.status ?? "pending"}</span></dd></div>
       </dl>
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>

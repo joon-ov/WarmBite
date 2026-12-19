@@ -31,14 +31,16 @@ export default async function SuccessPage(props: PageProps<"/success">) {
       </p>
 
       <dl className="status-meta">
-        <div><dt>Reference</dt><dd>{order?.reference_number ?? ref ?? "[P: reference]"}</dd></div>
-        <div><dt>Status</dt><dd><span className={`badge ${order?.status ?? "pending"}`}>{order?.status ?? "unknown"}</span></dd></div>
-        <div><dt>Amount</dt><dd>{order ? formatMoney(order.amount_centavos) : "[P: amount]"}</dd></div>
+        <div><dt>Reference</dt><dd>{order?.reference_number ?? (ref || "Not provided")}</dd></div>
+        <div><dt>Status</dt><dd><span className={`badge ${order ? order.status : "pending"}`}>{order?.status ?? "unknown"}</span></dd></div>
+        <div><dt>Amount</dt><dd>{order ? formatMoney(order.amount_centavos) : "—"}</dd></div>
         <div><dt>Paid at</dt><dd>{order?.paid_at ? new Date(order.paid_at).toLocaleString() : "Pending webhook"}</dd></div>
       </dl>
 
       <div className="notice" style={{ marginBottom: "1rem" }}>
-        [P: Confirmation message / delivery next steps]
+        {paid
+          ? "Your test order is confirmed. Delivery timing will be shared before launch."
+          : "Your test order is recorded. This page will update once the verified Stripe webhook confirms payment."}
       </div>
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
         <Link href="/" className="btn btn-primary">Back to store</Link>
