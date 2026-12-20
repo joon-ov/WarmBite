@@ -7,11 +7,19 @@ import { site } from "@/lib/site";
 
 type Errors = Record<string, string | undefined>;
 
-export function CheckoutForm() {
+type CheckoutFormProps = {
+  quantity?: number;
+  onQuantityChange?: (quantity: number) => void;
+};
+
+export function CheckoutForm({ quantity: controlledQuantity, onQuantityChange }: CheckoutFormProps = {}) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Errors>({});
-  const [quantity, setQuantity] = useState(1);
+  const [internalQuantity, setInternalQuantity] = useState(1);
+
+  const quantity = controlledQuantity ?? internalQuantity;
+  const setQuantity = onQuantityChange ?? setInternalQuantity;
 
   const total = useMemo(
     () => (product.priceCentavos + product.shippingCentavos) * (site.quantityEnabled ? quantity : 1),
@@ -51,6 +59,12 @@ export function CheckoutForm() {
       setPending(false);
     }
   }
+
+  const submitLabel = pending
+    ? "Redirecting to Stripe..."
+    : site.testMode
+      ? "Proceed to secure test checkout"
+      : "Proceed to secure checkout";
 
   return (
     <form className="card" style={{ padding: "1.25rem" }} onSubmit={onSubmit} noValidate>
@@ -93,7 +107,7 @@ export function CheckoutForm() {
         </div>
         <div className="field">
           <label htmlFor="postalCode">Postal code</label>
-          <input id="postalCode" name="postalCode" autoComplete="postal-code" required maxLength={15} />
+          <input id="postalCode" name="postalCode" autoComplete="postal-code" inputMode="numeric" required maxLength={15} />
           <p className="error">{fieldErrors.postalCode}</p>
         </div>
         <div className="field">
@@ -124,7 +138,7 @@ export function CheckoutForm() {
             <strong>Total: {formatMoney(total)}</strong>
             <div className="muted" style={{ marginTop: "0.25rem" }}>
               Server-calculated from the product price and shipping. You will be redirected to Stripe&apos;s
-              hosted test checkout.
+              hosted {site.testMode ? "test " : ""}checkout.
             </div>
           </div>
         </div>
@@ -134,7 +148,7 @@ export function CheckoutForm() {
         <div className="field full">
           <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
             {pending ? <LoaderCircle size={18} className="animate-spin" aria-hidden /> : <ShoppingBag size={18} aria-hidden />}
-            {pending ? "Redirecting to Stripe..." : "Proceed to secure test checkout"}
+            {submitLabel}
           </button>
           <p className="muted" style={{ fontSize: "0.82rem", display: "flex", gap: "0.4rem", alignItems: "center", marginTop: "0.75rem" }}>
             <Lock size={14} aria-hidden /> Card details are collected by Stripe, not this site.

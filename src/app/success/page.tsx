@@ -44,7 +44,7 @@ export default async function SuccessPage(props: PageProps<"/success">) {
       </div>
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
         <Link href="/" className="btn btn-primary">Back to store</Link>
-        <Link href="/checkout" className="btn btn-secondary">Place another test order</Link>
+        <Link href="/?checkout=1" className="btn btn-secondary">Place another test order</Link>
       </div>
     </div>
   );

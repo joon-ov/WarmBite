@@ -28,7 +28,7 @@ export default async function CancelledPage(props: PageProps<"/cancelled">) {
         <div><dt>Status</dt><dd><span className={`badge ${order?.status ?? "pending"}`}>{order?.status ?? "pending"}</span></dd></div>
       </dl>
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-        <Link href="/checkout" className="btn btn-primary">Try again</Link>
+        <Link href="/?checkout=1" className="btn btn-primary">Try again</Link>
         <Link href="/" className="btn btn-secondary">Back to store</Link>
       </div>
     </div>
