@@ -6,7 +6,7 @@ export async function GET(
   ctx: RouteContext<"/api/orders/[reference]">,
 ) {
   const { reference } = await ctx.params;
-  const order = getOrder(reference);
+  const order = await getOrder(reference);
   if (!order) return NextResponse.json({ error: "Not found" }, { status: 404 });
   // Keep this endpoint minimal and non-sensitive.
   return NextResponse.json({

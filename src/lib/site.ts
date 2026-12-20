@@ -1,7 +1,7 @@
 /** Site-wide branding and feature flags. */
 export const site = {
   brand: "Warm Bite",
-  supportEmail: "support@warmbite.example.com",
+  supportEmail: "support@warmbite.com",
   testMode: true,
   // O-01: approved optional quantity selector.
   quantityEnabled: true,

@@ -1,4 +1,4 @@
-import { getDb } from "./db";
+import { getSql } from "./db";
 
 export type OrderStatus = "pending" | "paid" | "failed";
 export type Order = {
@@ -22,49 +22,70 @@ export type Order = {
   paid_at: string | null;
 };
 
-export function createOrder(order: Omit<Order, "payment_id" | "status" | "paid_at">): void {
-  getDb().prepare(`
+export async function createOrder(
+  order: Omit<Order, "payment_id" | "status" | "paid_at">,
+): Promise<void> {
+  const sql = await getSql();
+  await sql`
     INSERT INTO orders (
       reference_number, session_id, status, name, email, phone,
       address_line1, address_line2, city, province, postal_code, country,
       quantity, amount_centavos, currency, created_at
     ) VALUES (
-      @reference_number, @session_id, 'pending', @name, @email, @phone,
-      @address_line1, @address_line2, @city, @province, @postal_code, @country,
-      @quantity, @amount_centavos, @currency, @created_at
+      ${order.reference_number}, ${order.session_id}, 'pending', ${order.name},
+      ${order.email}, ${order.phone}, ${order.address_line1},
+      ${order.address_line2}, ${order.city}, ${order.province},
+      ${order.postal_code}, ${order.country}, ${order.quantity},
+      ${order.amount_centavos}, ${order.currency}, ${order.created_at}
     )
-  `).run(order);
+  `;
 }
 
-export function getOrder(reference: string): Order | undefined {
-  return getDb().prepare("SELECT * FROM orders WHERE reference_number = ?").get(reference) as
-    | Order
-    | undefined;
+export async function getOrder(reference: string): Promise<Order | undefined> {
+  const sql = await getSql();
+  const rows = await sql`SELECT * FROM orders WHERE reference_number = ${reference}`;
+  return rows[0] as Order | undefined;
 }
 
-export function listOrders(limit = 100): Order[] {
+export async function listOrders(limit = 100): Promise<Order[]> {
   const safe = Math.max(1, Math.min(limit, 500));
-  return getDb().prepare("SELECT * FROM orders ORDER BY created_at DESC LIMIT ?").all(safe) as Order[];
+  const sql = await getSql();
+  const rows = await sql`
+    SELECT * FROM orders ORDER BY created_at DESC LIMIT ${safe}
+  `;
+  return rows as Order[];
 }
 
-export function attachCheckoutSession(reference: string, sessionId: string): void {
-  getDb().prepare("UPDATE orders SET session_id = ? WHERE reference_number = ?").run(sessionId, reference);
+export async function attachCheckoutSession(reference: string, sessionId: string): Promise<void> {
+  const sql = await getSql();
+  await sql`
+    UPDATE orders SET session_id = ${sessionId} WHERE reference_number = ${reference}
+  `;
 }
 
-export function markOrderPaid(reference: string, sessionId: string | null, paymentId: string | null): void {
-  getDb().prepare(
-    `UPDATE orders
-     SET status = 'paid',
-         session_id = COALESCE(?, session_id),
-         payment_id = COALESCE(?, payment_id),
-         paid_at = COALESCE(paid_at, ?)
-     WHERE reference_number = ?`,
-  ).run(sessionId, paymentId, new Date().toISOString(), reference);
+export async function markOrderPaid(
+  reference: string,
+  sessionId: string | null,
+  paymentId: string | null,
+): Promise<void> {
+  const sql = await getSql();
+  await sql`
+    UPDATE orders
+    SET status = 'paid',
+        session_id = COALESCE(${sessionId}, session_id),
+        payment_id = COALESCE(${paymentId}, payment_id),
+        paid_at = COALESCE(paid_at, ${new Date().toISOString()})
+    WHERE reference_number = ${reference}
+  `;
 }
 
-export function rememberEvent(eventId: string, eventType: string): boolean {
-  const result = getDb().prepare(
-    "INSERT OR IGNORE INTO processed_events (event_id, event_type, created_at) VALUES (?, ?, ?)",
-  ).run(eventId, eventType, new Date().toISOString());
-  return result.changes === 1;
+export async function rememberEvent(eventId: string, eventType: string): Promise<boolean> {
+  const sql = await getSql();
+  const rows = await sql`
+    INSERT INTO processed_events (event_id, event_type, created_at)
+    VALUES (${eventId}, ${eventType}, ${new Date().toISOString()})
+    ON CONFLICT (event_id) DO NOTHING
+    RETURNING event_id
+  `;
+  return rows.length === 1;
 }

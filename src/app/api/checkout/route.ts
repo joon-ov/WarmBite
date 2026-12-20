@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     const amountCentavos = (product.priceCentavos + product.shippingCentavos) * quantity;
     const referenceNumber = createReferenceNumber();
 
-    createOrder({
+    await createOrder({
       reference_number: referenceNumber,
       session_id: null,
       name: value.name,
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
       name: value.name,
     });
 
-    attachCheckoutSession(referenceNumber, session.id);
+    await attachCheckoutSession(referenceNumber, session.id);
     if (!session.url) throw new Error("Stripe did not return a checkout URL.");
     outcome = "success";
     return NextResponse.json({ checkoutUrl: session.url, referenceNumber });

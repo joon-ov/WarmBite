@@ -11,7 +11,7 @@ export default async function CancelledPage(props: PageProps<"/cancelled">) {
   await connection();
   const searchParams = await props.searchParams;
   const ref = typeof searchParams.ref === "string" ? searchParams.ref : "";
-  const order = ref ? getOrder(ref) : undefined;
+  const order = ref ? await getOrder(ref) : undefined;
 
   return (
     <div className="status-page card" style={{ padding: "1.5rem" }}>

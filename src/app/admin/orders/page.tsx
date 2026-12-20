@@ -22,7 +22,7 @@ export default async function AdminOrdersPage() {
   }
   if (!(await isAdminAuthed())) redirect("/admin/login");
 
-  const orders = listOrders(100);
+  const orders = await listOrders(100);
 
   return (
     <div>

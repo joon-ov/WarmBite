@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, ignored: "livemode" });
   }
 
-  const isNew = rememberEvent(event.id, event.type);
+  const isNew = await rememberEvent(event.id, event.type);
   if (!isNew) {
     metric("webhook.stripe", 1, { outcome: "duplicate" });
     return NextResponse.json({ ok: true, duplicate: true });
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     const paymentId = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null;
 
     if (paid && reference) {
-      markOrderPaid(reference, sessionId, paymentId);
+      await markOrderPaid(reference, sessionId, paymentId);
       metric("webhook.stripe", 1, { outcome: "paid" });
       metric("order.paid", 1, { source: "webhook" });
     } else {

@@ -12,7 +12,7 @@ export default async function SuccessPage(props: PageProps<"/success">) {
   await connection();
   const searchParams = await props.searchParams;
   const ref = typeof searchParams.ref === "string" ? searchParams.ref : "";
-  const order = ref ? getOrder(ref) : undefined;
+  const order = ref ? await getOrder(ref) : undefined;
   const paid = order?.status === "paid";
 
   return (

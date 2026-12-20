@@ -9,8 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@vercel/functions": "^3.12.1",
-    "better-sqlite3": "^13.0.3",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",
     "react": "19.3.1",
@@ -19,7 +19,6 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -28,5 +27,5 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "description": "One-product physical goods store with PayMongo test-mode checkout (placeholder content)"
+  "description": "One-product physical goods store with Stripe test-mode checkout (placeholder content)"
 }
