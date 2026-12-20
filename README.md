@@ -4,7 +4,7 @@
 
 One product. One very good lunch. One checkout that slides in like it owns the place.
 
-<img src="public/images/hero-cutout.png" alt="Warm Bite smart lunch box" width="460" />
+<img src="public/images/hero-cutout.webp" alt="Warm Bite smart lunch box" width="460" />
 
 **Warm Bite** is a single-page, one-product storefront for a smart heated lunch box, built with Next.js 16, TypeScript, Tailwind v4, and Stripe sandbox checkout. No cart maze, no endless navigation — just the product, a side-drawer checkout, and a verified Stripe webhook that writes real (well, sandbox-real) orders to managed Neon Postgres.
 
@@ -20,11 +20,11 @@ One product. One very good lunch. One checkout that slides in like it owns the p
 
 | The box | Open it | Warm it |
 | :---: | :---: | :---: |
-| <img src="public/images/hero-cutout.png" alt="White and grey smart lunch box" width="240" /> | <img src="public/images/open-lid-cutout.png" alt="Open lunch box showing the interior" width="240" /> | <img src="public/images/heating-base-cutout.png" alt="Heating base with 55°C display" width="240" /> |
+| <img src="public/images/hero-cutout.webp" alt="White and grey smart lunch box" width="240" /> | <img src="public/images/open-lid-cutout.webp" alt="Open lunch box showing the interior" width="240" /> | <img src="public/images/heating-base-cutout.webp" alt="Heating base with 55°C display" width="240" /> |
 
 | The lid | The tray | Three compartments |
 | :---: | :---: | :---: |
-| <img src="public/images/lid-cutout.png" alt="Lunch box lid" width="240" /> | <img src="public/images/tray-cutout.png" alt="Removable stainless steel tray" width="240" /> | <img src="public/images/tray-three-compartment-cutout.png" alt="Three-compartment tray" width="240" /> |
+| <img src="public/images/lid-cutout.webp" alt="Lunch box lid" width="240" /> | <img src="public/images/tray-cutout.webp" alt="Removable stainless steel tray" width="240" /> | <img src="public/images/tray-three-compartment-cutout.webp" alt="Three-compartment tray" width="240" /> |
 
 ---
 
@@ -32,12 +32,14 @@ One product. One very good lunch. One checkout that slides in like it owns the p
 
 - **Single page storefront** — product story up front, checkout lives in a right-side drawer.
 - **Buy now / Go to checkout** — both open the drawer. Close it with `X`, the backdrop, or `Esc`.
+- **Keyboard-friendly drawer** — focus is trapped inside while open and restored to the trigger on close.
 - **Stripe-hosted sandbox checkout** — card details never touch this app.
 - **Server-calculated totals** — the client can suggest; the server decides.
 - **Webhook is the source of truth** — only verified `checkout.session.completed` + paid events create confirmed orders.
 - **Managed Neon Postgres order store** — persistent across Vercel deployments and function instances.
 - **Read-only admin view** — `/admin/orders`, password protected, no edit buttons pretending to be useful.
 - **Quantity selector** — because one lunch box is rarely enough.
+- **Optimized WebP product cutouts** — transparent, tiny, and easy on first load.
 
 ---
 
